@@ -14,7 +14,7 @@
 <link rel="preload" href="assets/playfair.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Playfair;src:url(assets/playfair.woff2) format("woff2");font-weight:400 900;font-display:swap}
-:root{--ink:#11201d;--soft:#55635e;--paper:#f8f5ee;--card:#fffdf8;--line:#ddd6c6;--coral:#c8482c;--teal:#0e5a55;--sand:#e9dfc8;
+:root{--ink:#11201d;--soft:#46534e;--paper:#f8f5ee;--card:#fffdf8;--line:#ddd6c6;--coral:#c8482c;--teal:#0e5a55;--sand:#e9dfc8;
 --serif:Playfair,Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -57,6 +57,14 @@ h2{font-size:clamp(30px,4.6vw,50px)}
 @keyframes thud{from{transform:rotate(-2deg) scale(1.7);opacity:0}}
 .vidbtn{position:absolute;z-index:3;right:20px;bottom:18px;background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.5);font:500 13px/1 var(--sans);padding:10px 12px;min-height:44px;cursor:pointer}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-bottom:84px}.hero .wrap{padding-top:200px}.stamp{position:absolute;right:16px;top:76px;width:104px}}
+
+/* facts strip under the hero */
+.facts{background:var(--card);border-bottom:1px solid var(--line)}
+.facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.facts li{padding:22px 20px 20px 0;font:500 14.5px/1.35 var(--sans);color:var(--soft)}
+.facts li+li{padding-left:22px;border-left:1px solid var(--line)}
+.facts b{display:block;font:600 30px/1.1 var(--serif);color:var(--ink);margin-bottom:4px}
+@media(max-width:760px){.facts ul{grid-template-columns:1fr 1fr}.facts li{padding:16px 12px 14px 0}.facts li+li{padding-left:14px}.facts li:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--line)}.facts li:nth-child(4){border-top:1px solid var(--line)}.facts b{font-size:25px}}
 
 /* the window: one big figure, then the fall */
 .window{padding:96px 0 72px}
@@ -116,8 +124,11 @@ td.bar i{display:block;height:10px;width:0;background:var(--coral);transition:wi
 /* the file, drawn as the back of a postcard */
 .file{background:var(--sand);padding:84px 0}
 .file .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:56px;align-items:center}
-.file ul{padding-left:20px;margin:18px 0 0}
-.file li{margin:8px 0}
+.gets{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.gets li{padding:16px 0;border-top:1px solid #cfc5ab}
+.gets b{display:block;font:600 19px/1.2 var(--serif);margin-bottom:4px}
+.gets span{color:var(--soft);font-size:15.5px;line-height:1.45;display:block}
+@media(max-width:520px){.gets{grid-template-columns:1fr}}
 .back{background:var(--card);padding:26px;box-shadow:0 18px 36px rgba(60,40,10,.18);display:grid;grid-template-columns:1fr 1fr;gap:22px;transform:rotate(1.2deg);position:relative}
 .back::before{content:"";position:absolute;left:50%;top:26px;bottom:26px;border-left:1px solid var(--line)}
 .back h3{font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:14px}
@@ -146,7 +157,10 @@ td.bar i{display:block;height:10px;width:0;background:var(--coral);transition:wi
 .plan h3{font-size:26px}
 .plan .amt{font:600 68px/1 var(--serif);margin:14px 0 6px}
 .plan .amt small{font:500 17px/1 var(--sans);color:var(--soft)}
-.plan p{color:var(--soft);margin:0 0 22px}
+.plan p{color:var(--soft);margin:0 0 14px}
+.plan ul{list-style:none;margin:0 0 24px;padding:0;border-top:1px solid var(--line)}
+.plan li{padding:10px 0 10px 28px;border-bottom:1px solid var(--line);position:relative;font-size:15.5px}
+.plan li::before{content:"";position:absolute;left:4px;top:15px;width:11px;height:6px;border-left:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(-45deg)}
 .plan.wide{outline:3px solid var(--coral)}
 .fine{color:#cfd6d2;font-size:15px;max-width:70ch;margin-top:24px}
 @media(max-width:760px){.plans{grid-template-columns:1fr}.price{padding:56px 0}}
@@ -173,6 +187,8 @@ footer .resp{color:var(--ink);margin:26px 0 14px;font-size:15.5px}
 footer .small{font-size:12.5px;line-height:1.55;max-width:none}
 footer .pow{font-size:11px;margin:22px 0 0;letter-spacing:.04em}
 @media(max-width:760px){.fcols{grid-template-columns:1fr;gap:22px}footer{padding:44px 0 24px}.fcols a{padding:10px 0}}
+.dock{display:none}
+@media(max-width:760px){.dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);color:#fff;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;font:500 14.5px/1.2 var(--sans);transform:translateY(110%);transition:transform .25s}.dock.on{transform:none}.dock .btn{min-height:44px;padding:12px 18px}body{padding-bottom:0}footer{padding-bottom:92px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.fall .track i,td.bar i{width:var(--w)}}
 </style>
 </head>
@@ -191,7 +207,7 @@ footer .pow{font-size:11px;margin:22px 0 0;letter-spacing:.04em}
 <div>
 <p class="eyebrow" style="color:#ffd9a8">For Florida brokers who recruit</p>
 <h1><span data-count="422">422</span> new Florida agents. <em>No broker yet</em></h1>
-<p>Every week a new class of sales associates gets licensed. Most have not picked a firm. We sort them by county, so your letter can reach them first.</p>
+<p>Licensed in the last 14 days. Sorted by county. Reach them before another firm does.</p>
 <div class="cta"><a class="btn" href="#price">Get this week's file</a><a class="btn ghost" href="#counties">See the counts by county</a></div>
 </div>
 <svg class="stamp" viewBox="0 0 220 220" role="img" aria-label="Postmark: file of December 9, 2026">
@@ -205,6 +221,13 @@ footer .pow{font-size:11px;margin:22px 0 0;letter-spacing:.04em}
 </div>
 <button class="vidbtn" id="vidbtn" type="button" hidden>Pause video</button>
 </section>
+
+<section class="facts" aria-label="This week in short"><div class="wrap"><ul>
+<li><b>422</b>new agents with no broker</li>
+<li><b>36</b>counties this week</li>
+<li><b>Dec 9</b>latest update</li>
+<li><b>From $39</b>a month, cancel by email</li>
+</ul></div></section>
 
 <section class="window" id="why"><div class="wrap grid reveal">
 <div class="huge" aria-hidden="true">88<small>%</small></div>
@@ -245,11 +268,13 @@ footer .pow{font-size:11px;margin:22px 0 0;letter-spacing:.04em}
 <div>
 <p class="eyebrow">What you get</p>
 <h2>One file a week. Ready for your mail merge</h2>
-<ul>
-<li>Name, mailing address, city, county, zip code, licence number and licence date.</li>
-<li>One CSV file by email. It opens in Excel and in any label or mail-merge tool.</li>
-<li>A second file: people approved to sit the exam, marked LICENSED when the licence shows up.</li>
-<li>A phone number and an email address for each person, where we have one.</li>
+<ul class="gets">
+<li><b>Who they are</b><span>Name, licence number and licence date.</span></li>
+<li><b>Where to write</b><span>Mailing address, city, county and zip code.</span></li>
+<li><b>How to reach them</b><span>A phone number and an email address, where we have one.</span></li>
+<li><b>Easy to use</b><span>One CSV file by email. It opens in Excel and any mail-merge tool.</span></li>
+<li><b>Next in line</b><span>A second file: people approved to sit the exam.</span></li>
+<li><b>Every week</b><span>A new file each week, with that week's new licences.</span></li>
 </ul>
 </div>
 <div class="back" aria-label="Drawing of the back of a postcard, showing the columns in the file. No real person is shown.">
@@ -258,8 +283,8 @@ footer .pow{font-size:11px;margin:22px 0 0;letter-spacing:.04em}
 <div><dt>Name</dt><dd style="--w:70%"></dd></div>
 <div><dt>Mailing address</dt><dd style="--w:92%"></dd></div>
 <div><dt>City, county, zip</dt><dd style="--w:80%"></dd></div>
-<div><dt>Licence number</dt><dd style="--w:46%"></dd></div>
-<div><dt>Licence date</dt><dd style="--w:38%"></dd></div>
+<div><dt>Phone and email</dt><dd style="--w:66%"></dd></div>
+<div><dt>Licence number and date</dt><dd style="--w:46%"></dd></div>
 </dl></div>
 <span class="post">FIRST<br>CLASS</span>
 </div>
@@ -280,8 +305,8 @@ footer .pow{font-size:11px;margin:22px 0 0;letter-spacing:.04em}
 <p class="eyebrow">Price</p>
 <h2>Two plans. Monthly. Cancel by email</h2>
 <div class="plans">
-<div class="plan"><h3>One county</h3><div class="amt">$39 <small>a month</small></div><p>The new agents in the county you choose, each week.</p><a class="btn" href="https://buy.stripe.com/9B628t5Xi8n37jtcBb9bO03">Order one county</a></div>
-<div class="plan wide"><h3>All of Florida</h3><div class="amt">$149 <small>a month</small></div><p>Every county in one file, each week. 422 agents this week.</p><a class="btn" href="https://buy.stripe.com/cNi14p71meLr6fp0St9bO04">Order all Florida</a></div>
+<div class="plan"><h3>One county</h3><div class="amt">$39 <small>a month</small></div><p>For a firm that recruits around one office.</p><ul><li>Every new agent in the county you choose</li><li>A new file each week</li><li>Phone and email where we have one</li></ul><a class="btn" href="https://buy.stripe.com/9B628t5Xi8n37jtcBb9bO03">Order one county</a></div>
+<div class="plan wide"><h3>All of Florida</h3><div class="amt">$149 <small>a month</small></div><p>For a firm with several offices.</p><ul><li>All 67 counties in one file: 422 agents this week</li><li>A new file each week</li><li>Phone and email where we have one</li></ul><a class="btn" href="https://buy.stripe.com/cNi14p71meLr6fp0St9bO04">Order all Florida</a></div>
 </div>
 <p class="fine">Payment is by card through Stripe. Your first file comes by email within three working days of the order, then one each week. To cancel, write to <a href="mailto:newfloridaagents@gmail.com" style="color:#fff">newfloridaagents@gmail.com</a>.</p>
 </div></section>
@@ -289,17 +314,18 @@ footer .pow{font-size:11px;margin:22px 0 0;letter-spacing:.04em}
 <section class="faq" id="questions"><div class="wrap grid">
 <div><p class="eyebrow">Questions</p><h2>Straight answers</h2></div>
 <div>
-<details><summary>What is in each row?</summary><p>One new agent per row: name, mailing address, city, county, zip code, licence number and licence date. It is ready for labels and mail merge.</p></details>
+<details><summary>What is in each row?</summary><p>One new agent per row: name, mailing address, city, county, zip code, licence number and licence date, and a phone number and an email address where we have one. It is ready for labels and mail merge.</p></details>
 <details><summary>Which counties are covered?</summary><p>All 67 Florida counties. This week's file has 422 new agents in 36 counties. Dade, Broward and Palm Beach have the most.</p></details>
 <details><summary>How fresh is the list?</summary><p>Every agent in the file got a Florida sales associate licence in the last 14 days and has no broker on record. A new file is made each week, so you always work with this week's new licences.</p></details>
 <details><summary>When and how does it arrive?</summary><p>By email, as one CSV file. Your first file comes within three working days of your order. After that you get one file each week.</p></details>
 <details><summary>Should I take one county or all of Florida?</summary><p>One county gives you every new agent in the county you choose. It suits a firm that recruits around one office. All of Florida gives you every county in one file. It suits a firm with several offices, or one that recruits across the state.</p></details>
-<details><summary>How fast can I start recruiting?</summary><p>The day your file arrives. Open it in Excel or your mail-merge tool, print the labels, and post your letters. Most agents choose a firm in their first weeks, so an early letter counts.</p></details>
 <details><summary>Are there rules for writing to these agents?</summary><p>Yes. A licensee who advertises must follow the state advertising rule, 61J2-10.025: show your firm's licensed name and say nothing false. Any letters or emails you send are your own responsibility.</p></details>
 <details><summary>How do I cancel?</summary><p>Write to newfloridaagents@gmail.com. The plan stops and no further month is charged.</p></details>
 </div>
 </div></section>
 </main>
+
+<div class="dock" id="dock"><span>422 new agents this week</span><a class="btn" href="#price">See prices</a></div>
 
 <footer><div class="wrap">
 <div class="fcols">
@@ -317,7 +343,8 @@ footer .pow{font-size:11px;margin:22px 0 0;letter-spacing:.04em}
 (function(){
 var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var bar=document.getElementById('bar');
-function onS(){bar.classList.toggle('solid',scrollY>innerHeight*0.55)}
+var dock=document.getElementById('dock');
+function onS(){bar.classList.toggle('solid',scrollY>innerHeight*0.55);dock.classList.toggle('on',scrollY>innerHeight*0.8)}
 addEventListener('scroll',onS,{passive:true});onS();
 // hero video: only on wide screens, only when motion is welcome and data is not being saved
 var v=document.getElementById('vid'),vb=document.getElementById('vidbtn');
